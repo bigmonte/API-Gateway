@@ -1,0 +1,217 @@
+### CREATE USER
+POST http://localhost:8081/users
+Content-Type: application/json
+
+{
+  "firstName": "Federico",
+  "lastName": "Bianchi",
+  "email": "federico@example.com",
+  "password": "123456",
+  "role": "USER"
+}
+
+### CREATE USER
+POST http://localhost:8081/users
+Content-Type: application/json
+
+{
+  "name": "Federico",
+  "surname": "Bianchi",
+  "email": "federico.com",
+  "password": "12345",
+  "role": "USER"
+}
+### VERIFY EMAIL
+GET http://localhost:8081/users/verifyEmail?emailCheck=federico@example.com
+
+### DELETE USER
+DELETE http://localhost:8081/users/1
+
+###
+POST http://localhost:8082/preferences
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "roomType": "suite",
+  "allergies": ["glutine", "lattosio"],
+  "wellnessNeeds": ["massaggi", "sauna"],
+  "notes": "preferisce oli naturali"
+}
+
+### GET preference by userId
+GET http://localhost:8082/preferences/1
+
+### UPDATE preference
+PUT http://localhost:8082/preferences/1
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "roomType": "deluxe",
+  "allergies": ["glutine"],
+  "wellnessNeeds": ["sauna"],
+  "notes": "aggiornato"
+}
+
+### DELETE preference by ID
+DELETE http://localhost:8082/preferences/1
+
+### ============================
+###        HOTEL
+### ============================
+
+### CREA HOTEL
+POST http://localhost:8083/hotel
+Content-Type: application/json
+
+{
+  "name": "Hotel Paradise",
+  "location": "Roma",
+  "stars": 4,
+  "price": 120,
+  "roomType": ["Suite", "Standard"]
+}
+
+### GET HOTEL BY ID
+GET http://localhost:8083/hotels/1
+
+### GET ALL HOTEL
+GET http://localhost:8083/hotels
+
+### UPDATE HOTEL
+PUT http://localhost:8083/hotels/1
+Content-Type: application/json
+
+{
+  "name": "Hotel Paradise Deluxe",
+  "location": "Roma",
+  "stars": 5,
+  "price": 150,
+  "roomType": ["Suite", "Deluxe"]
+}
+
+### DELETE HOTEL
+DELETE http://localhost:8083/hotel/2
+
+### ============================
+###        TRAVEL
+### ============================
+
+### CREA TRAVEL
+POST http://localhost:8083/travel
+Content-Type: application/json
+
+{
+  "transport": "Aereo",
+  "departureFrom": "Milano",
+  "arrivalTo": "Parigi",
+  "price": 200
+}
+
+### GET TRAVEL BY ID
+GET http://localhost:8083/travels/1
+
+### GET ALL TRAVEL
+GET http://localhost:8083/travels
+
+### UPDATE TRAVEL
+PUT http://localhost:8083/travels/1
+Content-Type: application/json
+
+{
+  "transport": "Aereo",
+  "departureFrom": "Milano",
+  "arrivalTo": "Londra",
+  "price": 250
+}
+
+### DELETE TRAVEL
+DELETE http://localhost:8083/travel/1
+
+### ============================
+###        WELLNESS
+### ============================
+
+### CREA WELLNESS
+POST http://localhost:8083/wellness
+Content-Type: application/json
+
+{
+  "type": "Spa",
+  "price": 50,
+  "description": "Massaggio rilassante"
+}
+
+### GET WELLNESS BY ID
+GET http://localhost:8083/wellness/1
+
+### GET ALL WELLNESS
+GET http://localhost:8083/wellness
+
+### UPDATE WELLNESS
+PUT http://localhost:8083/wellness/1
+Content-Type: application/json
+
+{
+  "type": "Spa Deluxe",
+  "price": 70,
+  "description": "Massaggio completo"
+}
+
+### DELETE WELLNESS
+DELETE http://localhost:8083/wellness/2
+
+### ============================
+###     TRAVEL PACKAGE
+### ============================
+
+### CREA PACCHETTO
+POST http://localhost:8083/package
+Content-Type: application/json
+
+{
+  "name": "Pacchetto Relax",
+  "price": 500,
+  "location": "Roma",
+  "hotel": { "id": 1 },
+  "travel": { "id": 1 },
+  "wellness": [
+    { "id": 1 }
+  ]
+}
+
+### GET PACCHETTO BY ID
+GET http://localhost:8083/packages/1
+
+### GET ALL PACCHETTI
+GET http://localhost:8083/packages
+
+### UPDATE PACCHETTO
+PUT http://localhost:8083/packages/1
+Content-Type: application/json
+
+{
+  "name": "Pacchetto Relax Deluxe",
+  "price": 650,
+  "location": "Roma"
+}
+
+### DELETE PACCHETTO
+DELETE http://localhost:8083/packages/1
+
+###
+POST http://localhost:8082/preferences
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "roomType": "Deluxe",
+  "allergies": [],
+  "wellnessNeeds": ["Spa"],
+  "notes": ""
+}
+
+###
+GET http://localhost:8083/packages/filter?userId=1
+
